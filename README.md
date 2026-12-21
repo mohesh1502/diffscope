@@ -1,8 +1,12 @@
 # Diffscope
 
-See where a Git change is concentrated and take a review checklist offline. Diffscope reads file names and line totals from Git, sorts the biggest changes first and highlights code files without a matching test change. One Python script runs the CLI and writes a self-contained interactive HTML report.
+Map the footprint of a Git diff and save an offline review checklist.
 
-## Try it in 30 seconds
+![CI](https://img.shields.io/github/actions/workflow/status/mohesh1502/diffscope/verify.yml?branch=main) ![License](https://img.shields.io/github/license/mohesh1502/diffscope) ![Release](https://img.shields.io/github/v/release/mohesh1502/diffscope)
+
+![Diffscope offline report using synthetic data](preview.png)
+
+## Quickstart
 
 Use Python 3.10+ with no pip packages. Repository mode also needs a local Git that supports `--no-lazy-fetch`. The synthetic demo works without Git.
 

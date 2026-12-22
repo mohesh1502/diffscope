@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-yeKxY6GoJRIu/GdvRaQWJg+cOEGySXMeoxkZPmd8JFE='; style-src 'sha256-2aGQ89GrKsDrjiRlf61Btb2/XIj1Wpmj9Vzhc3G5AUg='"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diffscope · Review queue</title><style>
+:root{--ink:#15352f;--muted:#506862;--bg:#f5f4ee;--accent:#b6f58d;--border:#d3dcd4;--teal:#127461;--rose:#b54129;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,footer,.toolbar,.heading,.path,.totals,.brand,.item,.mini,.line{display:flex;align-items:center;gap:12px}
+header,footer,.heading,.line{justify-content:space-between}
+header,footer{padding:20px 0}main,header,footer{width:min(1080px,92%);margin:auto}
+.brand{font-weight:820;letter-spacing:-.7px;font-size:21px}.brand svg{width:34px}
+button,input,select{font:inherit;min-width:0;border:1px solid #586e64;color:inherit;background:#fff;border-radius:9px;padding:10px 14px}
+button{cursor:pointer;font-weight:650}button:hover,.item:hover{background:#eff7e9}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ad530e;outline-offset:3px}
+button[aria-pressed=true],.dark{color:white;background:var(--ink);border-color:var(--ink)}
+button.dark:hover{background:#225648}button:disabled{opacity:.5;cursor:default}
+.card{padding:clamp(19px,3vw,36px);border-radius:19px;background:#123e36;color:white;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
+.eyebrow,.id,.key,.indicator{font:600 12px/1.5 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.eyebrow{color:var(--accent)}h1,h2,p{margin:0}h1{font-size:clamp(35px,5vw,57px);font-weight:650;letter-spacing:-2px;line-height:1.16;margin:9px 0 14px}
+h2{font-size:24px;letter-spacing:-.6px}
+.totals{font:550 16px var(--mono);gap:18px;flex-wrap:wrap}.card .plus{color:var(--accent)}.card .minus{color:#ffb099}
+.plus{color:var(--teal)}.minus{color:var(--rose)}
+.report{background:#174c42;border:1px solid #3c695d;border-radius:14px;padding:20px;min-width:0}
+.chart{width:100%;height:56px;display:block;margin:18px 0 12px}
+.indicator{color:#d4e5da}
+.key{letter-spacing:0;color:var(--muted)}
+.kicker{font-size:13px;color:#d4e5da;overflow-wrap:anywhere}
+.heading{margin:32px 0 18px}
+progress{height:8px;width:100px;accent-color:var(--teal)}
+.review{font-size:13px;color:var(--muted)}
+.toolbar{gap:8px;flex-wrap:wrap;margin-bottom:14px;font-size:14px}
+input{flex:1;min-width:140px}
+.legend{font-size:13px;color:var(--muted);margin:8px 0 16px}
+#queue{background:#fff;border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.item{padding:17px 20px;border-bottom:1px solid #e4e8e3;gap:17px}
+.item:last-child{border-bottom:0}
+.check{min-width:38px;width:38px;height:38px;border-radius:50%;padding:0;line-height:1;font-size:16px;color:#687e74}
+.item.done{background:#f5f8f2}.done .file{text-decoration:line-through;color:var(--muted)}
+.path{flex:1;min-width:0;display:block;font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
+.old{font-size:12px;color:var(--muted);display:block}.file{font-weight:bold;display:block}
+.badge{display:inline-block;background:#edf1ed;border-radius:5px;margin-top:5px;padding:2px 7px;color:#50645e;font:600 12px system-ui}
+.test{background:#fff0d6;color:#874500}
+.mini{flex:0 0 35%;justify-content:flex-end}
+.mini svg{width:47%;min-width:0;height:14px}
+.mini span{font:600 13px var(--mono);width:55px;text-align:right;overflow-wrap:anywhere}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.heading .mini{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-start}
+footer{border-top:1px solid var(--border);margin-top:24px;color:var(--muted);font-size:13px}
+#reset{font-size:13px;background:transparent}
+@media(max-width:740px){
+.card{grid-template-columns:1fr;gap:20px}.report{padding:14px}.chart{height:32px;margin:10px 0}.totals{gap:10px;font-size:14px}
+header{padding:14px 0}.brand{font-size:18px;gap:8px}.dark{font-size:13px;padding:10px}
+.heading{align-items:flex-start;flex-wrap:wrap;margin-top:24px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input,.toolbar select{grid-column:span 2;width:100%}
+.toolbar button{font-size:13px;padding:11px 5px}
+.item{display:grid;grid-template-columns:38px minmax(0,1fr);padding:14px;gap:12px}.mini{grid-column:2;justify-content:space-between}
+.path{font-size:13px}.mini span{font-size:12px}footer{align-items:start;flex-wrap:wrap}progress{width:75px}
+}
+</style><link rel="icon" href="data:,"></head><body data-snapshot="eyJtb2RlIjogIlN5bnRoZXRpYyBkZW1vIiwgInJlZGFjdGVkIjogZmFsc2UsICJmaWxlcyI6IFt7InBhdGgiOiAic3JjL2JpbGxpbmcvaW52b2ljZS50cyIsICJwcmV2aW91cyI6ICIiLCAiYmluYXJ5IjogZmFsc2UsICJwbHVzIjogODcsICJtaW51cyI6IDIzLCAia2luZCI6ICJDaGVjayB0ZXN0cyIsICJsaW5lcyI6IDExMH0sIHsicGF0aCI6ICJzcmMvYmlsbGluZy9yZWNlaXB0LnRzIiwgInByZXZpb3VzIjogIiIsICJiaW5hcnkiOiBmYWxzZSwgInBsdXMiOiA1NiwgIm1pbnVzIjogMTIsICJraW5kIjogIlRlc3QgY2hhbmdlZCIsICJsaW5lcyI6IDY4fSwgeyJwYXRoIjogInRlc3RzL2JpbGxpbmcvcmVjZWlwdC50ZXN0LnRzIiwgInByZXZpb3VzIjogIiIsICJiaW5hcnkiOiBmYWxzZSwgInBsdXMiOiAzOSwgIm1pbnVzIjogMiwgImtpbmQiOiAiVGVzdCIsICJsaW5lcyI6IDQxfSwgeyJwYXRoIjogInVpL0NoZWNrb3V0LnRzeCIsICJwcmV2aW91cyI6ICIiLCAiYmluYXJ5IjogZmFsc2UsICJwbHVzIjogMTgsICJtaW51cyI6IDcsICJraW5kIjogIkNoZWNrIHRlc3RzIiwgImxpbmVzIjogMjV9LCB7InBhdGgiOiAiZG9jcy9iaWxsaW5nLm1kIiwgInByZXZpb3VzIjogImRvY3Mvc2VydmljZS5tZCIsICJiaW5hcnkiOiBmYWxzZSwgInBsdXMiOiAzLCAibWludXMiOiAwLCAia2luZCI6ICJPdGhlciIsICJsaW5lcyI6IDN9LCB7InBhdGgiOiAidWkvYXNzZXRzL2NhcmQucG5nIiwgInByZXZpb3VzIjogIiIsICJiaW5hcnkiOiB0cnVlLCAicGx1cyI6IDAsICJtaW51cyI6IDAsICJraW5kIjogIkJpbmFyeSIsICJsaW5lcyI6IDB9XSwgInBsdXMiOiAyMDMsICJtaW51cyI6IDQ0LCAiYmluYXJ5IjogMSwgImNoZWNrIjogMn0=">
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="#15352f"/><path d="M9 23V13h6m6 0h6v10h-6M17 9l-2 18" stroke="#b6f58d" stroke-width="3" fill="none"/></svg>Diffscope</div>
+<button class="dark" id="export">Save checklist ↓</button>
+</header>
+<main>
+<section class="card">
+<div>
+<div class="eyebrow" id="mode"></div>
+<h1 id="count"></h1>
+<div class="totals"><span class="plus" id="plus"></span><span class="minus" id="minus"></span><span id="binary"></span></div>
+</div>
+<div class="report">
+<div class="line"><span class="indicator">Change footprint</span><b id="share"></b></div>
+<svg id="chart" class="chart" viewBox="0 0 480 56" preserveAspectRatio="none" role="img" aria-label="Added and removed lines by file"></svg>
+<p class="kicker" id="lead"></p>
+</div>
+</section>
+<div class="heading">
+<h2>Review queue</h2>
+<div class="mini review"><progress id="meter" aria-label="Files reviewed" value="0" max="1"></progress><div id="progress" role="status"></div></div>
+</div>
+<div class="toolbar">
+<input type="search" id="query" placeholder="Find a file or folder" aria-label="Filter files">
+<button id="untested" aria-pressed="false"></button>
+<button id="remaining" aria-pressed="false">Unreviewed</button>
+<select id="sort" aria-label="Order files"><option value="size">Largest change</option><option value="name">File path</option><option value="removed">Most deletions</option></select>
+</div>
+<div class="legend" id="legend">“Check tests” means no changed test shares the file’s base name. It cannot establish coverage.</div>
+<section id="queue" aria-label="Changed files"></section>
+</main>
+<footer><div>Offline report · Progress lasts until you close or reload the page.<br>Save a checklist to keep your review state.</div><button id="reset">Clear filters</button></footer>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(document.body.dataset.snapshot),c=>c.charCodeAt(0))));
+const files=data.files;
+const done=new Set();
+const num=n=>n.toLocaleString('en-US');
+const element=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+const svg=(tag,atts)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in atts)e.setAttribute(k,atts[k]);return e};
+const total=data.plus+data.minus;
+const peak=Math.max(1,...files.map(f=>f.lines));
+const bars=f=>{const view=svg('svg',{viewBox:'0 0 140 12',preserveAspectRatio:'none','aria-hidden':'true'});
+ view.append(svg('rect',{width:140,height:12,rx:3,fill:'#eff1ee'}));
+ const add=140*f.plus/peak;
+ if(f.plus)view.append(svg('rect',{x:0,y:0,width:add,height:12,fill:'#13816e'}));
+ if(f.minus)view.append(svg('rect',{x:add,y:0,width:140*f.minus/peak,height:12,fill:'#dc7254'}));
+ return view};
+$('mode').textContent=data.mode+(data.redacted?' · Redacted':' · Local snapshot');
+$('count').textContent=files.length===0?'No changes':num(files.length)+' file'+(files.length===1?'':'s')+' changed';
+$('plus').textContent='+'+num(data.plus);
+$('minus').textContent='−'+num(data.minus);
+$('binary').textContent=num(data.binary)+' binary';
+$('untested').textContent='Check tests ('+data.check+')';
+$('share').textContent=num(total)+' lines';
+$('lead').textContent=total?Math.round(files[0].lines/total*100)+'% of edited lines in '+files[0].path:files.length?'Only renames or binary files.':'Nothing to review here.';
+let origin=0;
+for(const f of files){
+ if(!f.lines)continue;
+ const width=f.lines/total*480;
+ const bucket=svg('g',{}),title=svg('title',{});
+ title.textContent=f.path+'  +'+f.plus+' −'+f.minus;
+ bucket.append(title);
+ const height=56*f.plus/f.lines;
+ for(const [top,h,color] of [[0,height,'#b6f58d'],[height,56-height,'#ffab92']])
+   if(h>0)bucket.append(svg('rect',{x:origin,y:top,width:width*.98,height:h,fill:color}));
+ $('chart').append(bucket);origin+=width;
+}
+const on=id=>$(id).getAttribute('aria-pressed')==='true';
+function render(focus){
+ const search=$('query').value.trim().toLowerCase();
+ const visible=files.filter(f=>(!on('remaining')||!done.has(f))&&(!on('untested')||f.kind==='Check tests')&&
+        [f.path,f.previous].some(s=>s.toLowerCase().includes(search)));
+ if($('sort').value==='name')visible.sort((a,b)=>a.path.localeCompare(b.path));
+ if($('sort').value==='removed')visible.sort((a,b)=>b.minus-a.minus);
+ const fragment=document.createDocumentFragment();
+ $('meter').max=Math.max(files.length,1);$('meter').value=done.size;
+ $('progress').textContent=done.size+' / '+files.length+' reviewed · '+visible.length+' shown';
+ for(const [i,f] of visible.entries()){
+  const row=element('article','item'+(done.has(f)?' done':''));
+  const check=element('button','check',done.has(f)?'✓':'');
+  check.setAttribute('aria-label','Reviewed '+f.path);
+  check.setAttribute('aria-pressed',String(done.has(f)));
+  check.onclick=()=>{done.has(f)?done.delete(f):done.add(f);render(i)};
+  const path=element('div','path');
+  if(f.previous)path.append(element('span','old',f.previous+' →'));
+  path.append(element('span','file',f.path),element('span','badge'+(f.kind==='Check tests'?' test':''),f.kind));
+  const stat=element('div','mini');
+  if(f.binary)stat.append(element('div','key','No line count'));
+  else stat.append(bars(f),element('span','plus','+'+num(f.plus)),element('span','minus','−'+num(f.minus)));
+  row.append(check,path,stat);fragment.append(row);
+ }
+ if(!visible.length)fragment.append(element('div','empty',files.length?'No files match these filters.':'No tracked changes in this comparison.'));
+ $('queue').replaceChildren(fragment);
+ if(focus!==undefined){
+  const buttons=$('queue').querySelectorAll('button');
+  (buttons[Math.min(focus,buttons.length-1)]||$('reset')).focus({preventScroll:true});
+ }
+}
+for(const id of ['untested','remaining'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',String(!on(id)));render()};
+$('sort').onchange=$('query').oninput=()=>render();
+$('reset').onclick=()=>{for(const id of ['untested','remaining'])$(id).setAttribute('aria-pressed','false');$('query').value='';$('sort').value='size';render()};
+$('export').onclick=()=>{
+ const rows=files.map(f=>'['+(done.has(f)?'x':' ')+'] '+f.path+(f.previous?' (from '+f.previous+')':'')+'   '+f.kind+(f.binary?'':'   +'+f.plus+' -'+f.minus));
+ const url=URL.createObjectURL(new Blob(['DIFFSCOPE / '+data.mode+'\n'+rows.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+ const a=element('a');a.href=url;a.download='diffscope-checklist.txt';document.body.append(a);
+ try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+};
+$('export').disabled=!files.length;
+render();
+</script></body></html>
